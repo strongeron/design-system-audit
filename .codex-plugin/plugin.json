@@ -1,0 +1,18 @@
+{
+  "name": "design-system-audit",
+  "version": "0.1.0",
+  "description": "Audit a React, Astro, Svelte or Vue app's UI system for drift: components, visual states, tokens, colours, sizes, icons and pages, each with checked file:line evidence, one report page and agent-ready tasks. Installs nothing in your repo.",
+  "author": { "name": "Gleb Stroganov", "url": "https://github.com/strongeron" },
+  "homepage": "https://github.com/strongeron/design-system-audit",
+  "repository": "https://github.com/strongeron/design-system-audit",
+  "license": "MIT",
+  "keywords": ["design-system", "audit", "ui-drift", "tokens", "react", "astro", "tailwind", "coding-agents"],
+  "skills": "./codex/skills/",
+  "interface": {
+    "displayName": "Design System Audit",
+    "shortDescription": "Audit an app's design system with checked file:line evidence",
+    "developerName": "Gleb Stroganov",
+    "category": "Developer Tools",
+    "defaultPrompt": ["$design-system-audit:audit this app", "$design-system-audit:audit, then do the first task"]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-02",
+  "repos": 3,
+  "sample": {
+    "seed": 1729,
+    "per_kind": 8
+  },
+  "kinds": {
+    "components/components": {
+      "n": 16,
+      "correct": 16,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.806,
+      "high": 1.0
+    },
+    "families/families": {
+      "n": 7,
+      "correct": 5,
+      "wrong": 2,
+      "unsure": 1,
+      "precision": 0.714,
+      "low": 0.359,
+      "high": 0.918
+    },
+    "icons/icons": {
+      "n": 8,
+      "correct": 8,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.676,
+      "high": 1.0
+    },
+    "pages/pages": {
+      "n": 15,
+      "correct": 13,
+      "wrong": 2,
+      "unsure": 1,
+      "precision": 0.867,
+      "low": 0.621,
+      "high": 0.963
+    },
+    "props/props": {
+      "n": 19,
+      "correct": 16,
+      "wrong": 3,
+      "unsure": 0,
+      "precision": 0.842,
+      "low": 0.624,
+      "high": 0.945
+    },
+    "tokens/tailwind-default": {
+      "n": 8,
+      "correct": 8,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.676,
+      "high": 1.0
+    },
+    "tokens/tokens": {
+      "n": 16,
+      "correct": 13,
+      "wrong": 3,
+      "unsure": 0,
+      "precision": 0.812,
+      "low": 0.57,
+      "high": 0.934
+    },
+    "tokens/unknown-utility": {
+      "n": 8,
+      "correct": 0,
+      "wrong": 8,
+      "unsure": 0,
+      "precision": 0.0,
+      "low": 0.0,
+      "high": 0.324
+    },
+    "unused/component": {
+      "n": 5,
+      "correct": 2,
+      "wrong": 3,
+      "unsure": 0,
+      "precision": 0.4,
+      "low": 0.118,
+      "high": 0.769
+    },
+    "values/palette-class": {
+      "n": 5,
+      "correct": 5,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.566,
+      "high": 1.0
+    },
+    "values/raw-color": {
+      "n": 24,
+      "correct": 22,
+      "wrong": 2,
+      "unsure": 0,
+      "precision": 0.917,
+      "low": 0.742,
+      "high": 0.977
+    },
+    "values/raw-offset": {
+      "n": 12,
+      "correct": 12,
+      "wrong": 0,
+      "unsure": 4,
+      "precision": 1.0,
+      "low": 0.757,
+      "high": 1.0
+    },
+    "values/raw-radius": {
+      "n": 16,
+      "correct": 16,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.806,
+      "high": 1.0
+    },
+    "values/raw-size": {
+      "n": 18,
+      "correct": 18,
+      "wrong": 0,
+      "unsure": 2,
+      "precision": 1.0,
+      "low": 0.824,
+      "high": 1.0
+    },
+    "values/raw-spacing": {
+      "n": 19,
+      "correct": 19,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.832,
+      "high": 1.0
+    },
+    "values/raw-type": {
+      "n": 23,
+      "correct": 23,
+      "wrong": 0,
+      "unsure": 0,
+      "precision": 1.0,
+      "low": 0.857,
+      "high": 1.0
+    },
+    "values/undefined-token": {
+      "n": 9,
+      "correct": 1,
+      "wrong": 8,
+      "unsure": 0,
+      "precision": 0.111,
+      "low": 0.02,
+      "high": 0.435
+    }
+  }
+}

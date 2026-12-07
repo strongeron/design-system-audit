@@ -1,0 +1,56 @@
+name: A finding is wrong
+description: The audit reported something that is not drift, missed drift, or counted wrong.
+labels: [wrong-finding]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not attach the report page, `.ui-audit/` files or private code.
+        Paste only the lines needed to show the problem, and change names you cannot share.
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      value: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options: [Claude Code, Codex]
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Framework and styling
+      placeholder: React 19 + Tailwind 4, Vue 3 + CSS modules, ...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - It reports drift that is not drift (false positive)
+        - It misses drift (false negative)
+        - A count or a file:line is wrong
+        - A task or its lint rule is wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: The finding kind (as the report names it), its file:line, and the few lines of code it points at.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

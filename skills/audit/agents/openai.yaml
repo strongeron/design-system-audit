@@ -1,0 +1,7 @@
+interface:
+  display_name: Design System Audit
+  short_description: "Audit a React, Astro, Svelte or Vue app's UI against its design system. Writes a report and an ordered fix plan; every finding has a file:line and every count is checked again. Use when asked to audit the UI or the design system, find hard-coded colours, sizes or spacing, move palette classes onto role tokens, find dead components or unused tokens, exports or dependencies, buttons or inputs missing hover, focus or disabled styles, or pages no navigation reaches; to run again after a fix and show before/after counts; or to record that a finding is intended. Not for reviewing one diff. Command: /design-system-audit:audit."
+  default_prompt: |
+    Audit this app. Run doctor and show its table (a trust command is for the person to run, never you), run the audit, run check, and if it passes read issues and write a summary of at most 10 lines that quotes only checked numbers with their fact and count key. Give index.html and tasks.md. Offer to start task 1 on a branch.
+policy:
+  allow_implicit_invocation: true

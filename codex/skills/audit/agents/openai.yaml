@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design System Audit"
+  short_description: "Audit an app's design system: checked file:line findings, one report page and agent-ready tasks"
+  default_prompt: "Use $design-system-audit:audit to audit this app and tell me what to fix first."
+policy:
+  allow_implicit_invocation: true
