@@ -5,7 +5,7 @@ compatibility: "Codex. Requires Node.js 22+, bash, python3 and git. Drives the d
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.1'
+  version: '0.1.2'
   bundle: design-system-audit
 ---
 
@@ -25,7 +25,7 @@ doctor ──► opt-ins (no ask when the request asks for an audit) ──► r
 This plugin has no MCP server in Codex. The `ds-audit` CLI is `scripts/ds-audit` in the plugin root, three folders above this
 SKILL.md. Resolve it once with `realpath <this skill's directory>/../../../scripts/ds-audit` (the skill folder may be a link,
 so do not shorten the `..` by hand), and use that absolute path wherever `ds-audit` appears below. Run it from the root of
-the project you audit.
+the project you audit. The words of the report and `tasks.md` are defined in `docs/GLOSSARY.md` in the plugin root.
 
 Where the steps below name a tool, run this instead:
 

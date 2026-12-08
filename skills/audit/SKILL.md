@@ -1,12 +1,12 @@
 ---
 name: audit
 description: "Audit a React, Astro, Svelte or Vue app's UI against its design system. Writes a report and an ordered fix plan; every finding has a file:line and every count is checked again. Use when asked to audit the UI or the design system, find hard-coded colours, sizes or spacing, move palette classes onto role tokens, find dead components or unused tokens, exports or dependencies, buttons or inputs missing hover, focus or disabled styles, or pages no navigation reaches; to run again after a fix and show before/after counts; or to record that a finding is intended. Not for reviewing one diff. Command: /design-system-audit:audit."
-compatibility: "Requires Node.js 22+, bash, python3 and git. Uses the plugin's ds-audit MCP tools in Claude Code; elsewhere the ds-audit CLI."
-allowed-tools: Read Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ds-audit *)
+compatibility: "Requires Node.js 22+, bash, python3 and git. Uses the plugin's ds-audit MCP tools; the ds-audit CLI is for CI workflows."
+allowed-tools: Read
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.1'
+  version: '0.1.2'
   bundle: design-system-audit
 ---
 
@@ -24,7 +24,9 @@ doctor ──► opt-ins (no ask when the request asks for an audit) ──► r
 ## Steps
 
 Use the plugin's MCP tools (`ds-audit`: `doctor`, `run_audit`, `check_run`, `list_runs`, `guard`, `plan`, `keep`, `read_fact`,
-`issues`). If they are not loaded, run the same steps with the `ds-audit` CLI (`ds-audit doctor <project>`, `ds-audit <project>`, `ds-audit check <run>`). The CLI is `${CLAUDE_PLUGIN_ROOT}/scripts/ds-audit`: use that full path wherever `ds-audit` appears below.
+`issues`). If they are not loaded, stop and tell the person: the ds-audit MCP tools are not loaded; open `/mcp`, enable `ds-audit`, then ask
+again. In a session use only the MCP tools: the `ds-audit` CLI forms below are for CI workflows. The words of the report and
+`tasks.md` are defined in `${CLAUDE_PLUGIN_ROOT}/docs/GLOSSARY.md`.
 
 1. **Setup, before any run.** Call **doctor** on the project root and show its table.
    **If the request asks for an audit** (alone, or with a step after it such as "then do the first task"), do not ask

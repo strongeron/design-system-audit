@@ -9,7 +9,7 @@ guard: colours rose from 0 to 1
 guard: FAIL (1 task count rose; the run is .ui-audit/<run>/report)
 ```
 
-> **Version 0.1.1.**
+> **Version 0.1.2.**
 
 ## Questions Design System Audit answers
 
@@ -78,7 +78,7 @@ Start a new session after install. To check, ask for an audit in a copy of your 
 `check: PASS` and a `Next:` line that names the first pull request.
 
 The `ds-audit` CLI ships inside the plugin, at
-`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit`).
+`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.2/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.2/scripts/ds-audit`).
 The commands below that start with `ds-audit` use that path; CI clones the repo instead (see Rollout).
 
 ### Updating or removing
@@ -314,7 +314,7 @@ The dashed steps need a person: trust, approving the colour plan, and keeping a 
         - uses: actions/checkout@v4
         - uses: actions/setup-node@v4
           with: { node-version: 22 }
-        - run: git clone --depth 1 --branch v0.1.1 https://github.com/strongeron/design-system-audit .ds-audit
+        - run: git clone --depth 1 --branch v0.1.2 https://github.com/strongeron/design-system-audit .ds-audit
         - run: .ds-audit/scripts/ds-audit guard .
   ```
 
@@ -333,7 +333,7 @@ The dashed steps need a person: trust, approving the colour plan, and keeping a 
   Claude only. Remove it with one command (see Updating or removing, under Installation).
 
 Commands, flags, exit codes, MCP tools, opt-ins, an example run and a comparison with other tools are in
-[`docs/REFERENCE.md`](docs/REFERENCE.md).
+[`docs/REFERENCE.md`](docs/REFERENCE.md). The words the report uses are defined in [`docs/GLOSSARY.md`](docs/GLOSSARY.md).
 
 ## Requirements
 

@@ -1,14 +1,15 @@
 # Design System Audit reference
 
 The README is the short version, while this page holds the commands, flags, MCP tools, exit codes and opt-ins, an example
-run, and how the plugin compares with other tools. It corresponds with 0.1.1.
+run, and how the plugin compares with other tools. It corresponds with 0.1.2. The words the report and `tasks.md` use
+(finding, place, not measured, pattern, kept finding and the rest) are defined in [GLOSSARY.md](GLOSSARY.md).
 
 ## What you get
 
 | | |
 |---|---|
 | **One report page** | What to fix first, what was measured, what was not, and every fact with its file:line. |
-| **`tasks.md`** | One pull request per audit section, in this order: Components (with the missing hover, focus and disabled styles), Tokens, Role tokens, Sizes, Lint rules. Sizes over 150 places split by folder into at most 3 pull request parts. Each task ends with a Validate block: run the audit again, run `check`, and see "was N, now 0" (for one part of a split task, "N lower"). |
+| **`tasks.md`** | One pull request per audit section, in this order: Agent setup (only when an item fails), Components (with the missing hover, focus and disabled styles), Tokens, Role tokens, Sizes, Lint rules. Sizes over 150 places split by folder into at most 3 pull request parts. Each task ends with a Validate block: run the audit again, run `check`, and see "was N, now 0" (for one part of a split task, "N lower"). |
 | **Agent setup** | A look at what steers coding agents on UI in your repo: DESIGN.md, AGENTS.md, CLAUDE.md, GEMINI.md, Copilot, Cursor (`.cursor/rules/` and the older root `.cursorrules`) and Windsurf rules, skills (with the files they link), hooks and MCP servers. It checks each token, colour, component and path they name. A 10-item checklist (7 core, 3 recommended) shows what is missing. If you already have a design doc, a role list or a repo check that holds your counts, the plan uses yours and adds no second one. One gap: lint rules from your own lint plugin (for example a custom `no-color-literals` in oxlint or ESLint) are not read as a lint guard yet, so the plan may still suggest `ds-audit guard`. |
 | **A colour plan** | Before any colour edit, each raw colour gets a role (background, foreground, primary, muted, border, success, warning and so on) and keeps its exact colour unless you accept a change. A new role needs a value in every theme your app has. You approve the plan, then the agent edits. |
 | **Progress** | Run the audit again after a fix. The report shows what was fixed, what is new and what is left. |
@@ -206,5 +207,5 @@ The plugin puts nothing on your PATH: Claude runs `ds-audit` by its full path in
 is installed system-wide. In your own terminal:
 
 ```bash
-~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit doctor .
+~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.2/scripts/ds-audit doctor .
 ```

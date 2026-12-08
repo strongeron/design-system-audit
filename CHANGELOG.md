@@ -1,5 +1,31 @@
 # Changelog — design-system-audit
 
+## 0.1.2
+
+### Added
+
+- **Ready for the Codex plugin directory.** The Codex manifest has the listing fields the directory asks for: a short
+  description of at most 30 characters, a long description, capabilities, website, support, privacy policy and terms
+  links, and the icon as `composerIcon` and `logo` (`assets/icon.png`). A new `PRIVACY.md` says what the plugin
+  reads, writes and sends: no personal data, no telemetry, no network call without an opt-in.
+- **A glossary.** `docs/GLOSSARY.md` defines the words of the report and `tasks.md` (finding, place, not measured,
+  pattern, kept finding and the rest). `AGENTS.md`, the README, the reference and both skills link to it.
+
+### Changed
+
+- **In Claude Code the skill runs the audit only through the plugin's MCP tools.** If they are not loaded, it says so
+  and asks you to enable them in `/mcp`; it no longer runs the CLI instead. The CLI is still in `scripts/` for CI, and
+  the Codex skill still uses it.
+
+### Fixed
+
+- **The colour plan's Colour roles table shows a new role once it is filled.** It said "missing: suggested new role"
+  and drew only the light colour, even after the agent gave the role a value in each theme. It now says "new role,
+  filled" and draws each theme's value. A role that still has no value in a theme says which one ("needs a value in
+  dark").
+- **The report draws a Hugeicons icon that is an alias.** An icon such as `DragIcon`, which the package exports as
+  another icon (`Drag01Icon`), showed its name's letters. It now draws the icon it names.
+
 ## 0.1.1
 
 ### Changed

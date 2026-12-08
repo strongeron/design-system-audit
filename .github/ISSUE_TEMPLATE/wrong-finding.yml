@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: Plugin version
-      value: "0.1.1"
+      value: "0.1.2"
     validations:
       required: true
   - type: dropdown

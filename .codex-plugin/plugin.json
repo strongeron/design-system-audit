@@ -1,6 +1,6 @@
 {
   "name": "design-system-audit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Audit a React, Astro, Svelte or Vue app's UI system for drift: components, visual states, tokens, colours, sizes, icons and pages, each with checked file:line evidence, one report page and agent-ready tasks. Installs nothing in your repo.",
   "author": { "name": "Gleb Stroganov", "url": "https://github.com/strongeron" },
   "homepage": "https://github.com/strongeron/design-system-audit",
@@ -10,9 +10,17 @@
   "skills": "./codex/skills/",
   "interface": {
     "displayName": "Design System Audit",
-    "shortDescription": "Audit an app's design system with checked file:line evidence",
+    "shortDescription": "Audit UI drift with evidence",
+    "longDescription": "Audits a React, Astro, Svelte or Vue app against its own design system: components and where they are used, missing hover, focus and disabled styles, tokens, raw and palette colours, sizes and spacing, icons, pages no navigation reaches, and the files that steer coding agents. Every finding has a file and a line, and every number is counted again before you see it. One report page and tasks.md give an ordered list of pull requests for your agent. A colour plan you approve comes before any colour edit, and a count guard fails CI when drift grows. It reads your app as text, runs none of its code and writes only .ui-audit/.",
     "developerName": "Gleb Stroganov",
     "category": "Developer Tools",
-    "defaultPrompt": ["$design-system-audit:audit this app", "$design-system-audit:audit, then do the first task"]
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/strongeron/design-system-audit",
+    "supportURL": "https://github.com/strongeron/design-system-audit/issues",
+    "privacyPolicyURL": "https://github.com/strongeron/design-system-audit/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/strongeron/design-system-audit/blob/main/LICENSE",
+    "defaultPrompt": ["$design-system-audit:audit this app", "$design-system-audit:audit, then do the first task"],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }

@@ -56,7 +56,12 @@ const PACKAGES = {
     return /createReactComponent\(\s*["']filled["']/.test(t) ? svg('0 0 24 24', 'fill="currentColor"', shapes(t)) : svg('0 0 24 24', STROKE, shapes(t))
   },
   '@hugeicons/core-free-icons': (root, r) => {
-    const t = firstOf(root, [`@hugeicons/core-free-icons/dist/esm/${r.name}.js`, `@hugeicons/core-free-icons/dist/esm/${r.name}.mjs`])
+    const file = (n) => firstOf(root, [`@hugeicons/core-free-icons/dist/esm/${n}.js`, `@hugeicons/core-free-icons/dist/esm/${n}.mjs`])
+    // (O2047) an alias (`Drag01Icon as DragIcon` in the package index) has no file of its own: draw the icon it names
+    // the index is one file of every export (6.3 MB in 1.x), so it gets a larger cap than one icon's file
+    const idx = join(root, 'node_modules/@hugeicons/core-free-icons/dist/esm/index.js')
+    const alias = file(r.name) || !existsSync(idx) ? null : readSafe(idx, { max: 16 << 20 })?.match(new RegExp(`\\b([A-Za-z_$][\\w$]*) as ${r.name}\\b`))?.[1]
+    const t = file(r.name) ?? (alias && OK_NAME.test(alias) ? file(alias) : null)
     return t && svg('0 0 24 24', 'fill="none"', shapes(t))
   },
   '@phosphor-icons/react': (root, r) => {
