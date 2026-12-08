@@ -1,7 +1,7 @@
 # Design System Audit reference
 
 The README is the short version, while this page holds the commands, flags, MCP tools, exit codes and opt-ins, an example
-run, and how the plugin compares with other tools. It corresponds with 0.1.2. The words the report and `tasks.md` use
+run, and how the plugin compares with other tools. It corresponds with 0.1.3. The words the report and `tasks.md` use
 (finding, place, not measured, pattern, kept finding and the rest) are defined in [GLOSSARY.md](GLOSSARY.md).
 
 ## What you get
@@ -207,5 +207,5 @@ The plugin puts nothing on your PATH: Claude runs `ds-audit` by its full path in
 is installed system-wide. In your own terminal:
 
 ```bash
-~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.2/scripts/ds-audit doctor .
+~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.3/scripts/ds-audit doctor .
 ```

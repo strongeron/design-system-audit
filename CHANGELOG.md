@@ -1,5 +1,13 @@
 # Changelog — design-system-audit
 
+## 0.1.3
+
+### Fixed
+
+- **The report's Pages tree no longer draws the component library's badge over the file path.** The badge column
+  (SHADCN and the like) was narrower than the badge. It is wide enough now, and a longer library name ends in "…"
+  with the full name on hover.
+
 ## 0.1.2
 
 ### Added

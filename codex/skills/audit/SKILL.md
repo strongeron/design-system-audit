@@ -5,7 +5,7 @@ compatibility: "Codex. Requires Node.js 22+, bash, python3 and git. Drives the d
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.2'
+  version: '0.1.3'
   bundle: design-system-audit
 ---
 

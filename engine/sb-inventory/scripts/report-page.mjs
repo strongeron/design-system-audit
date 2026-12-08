@@ -975,7 +975,7 @@ const libName = (R) => {
 }
 /** The library's parts are split out and tagged only when the library has a name and the app holds its parts. */
 const hasKit = (R) => libName(R) !== null && (kitDirsOf(R).length > 0 || kitFiles(R).size > 0)
-const kitTag = (R) => `<span class="tn-kit">${esc(libName(R))}</span>`
+const kitTag = (R) => `<span class="tn-kit" title="${esc(libName(R))}">${esc(libName(R))}</span>`
 
 // ---------- app graph: four native views of the same facts ----------
 // Routes come from facts/pages.json, parts per page from facts/graph.json (node.pages). The route tree is
@@ -2192,11 +2192,11 @@ details[open] > .rt-row::before, details[open] > .tn-row::before { transform: ro
 .gtree ul.tn-list, .gtree .tn ul { list-style: none; margin: 0; padding: 0; border: 0; }
 .gtree .tn ul { margin-left: 7px; padding-left: 14px; border-left: 1px solid var(--line); }
 .gtree li.tn.leaf { display: block; padding-left: 0; min-height: 0; }
-.gtree .tn-row { display: grid; grid-template-columns: 16px minmax(7rem, 12rem) 2.4rem minmax(0, 1fr) 3rem 2.6rem; text-align: left; width: 100%; box-sizing: border-box; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; border-radius: 6px; list-style: none; }
+.gtree .tn-row { display: grid; grid-template-columns: 16px minmax(7rem, 12rem) 3.8rem minmax(0, 1fr) 3rem 2.6rem; text-align: left; width: 100%; box-sizing: border-box; align-items: center; gap: 8px; min-height: 32px; padding: 0 6px; border-radius: 6px; list-style: none; }
 details > .tn-row { cursor: pointer; }
 .tn.leaf > .tn-row::before { content: ""; }
 .tn-name { font-family: ui-monospace, monospace; font-size: 0.84rem; color: var(--text); }
-.tn-kit { justify-self: start; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.tn-kit { justify-self: start; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 .tn-file { font-size: 0.76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .tn-line { font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tn-count { font-size: 0.76rem; color: var(--muted); justify-self: end; font-variant-numeric: tabular-nums; } .tn-line { justify-self: end; } .tn-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }

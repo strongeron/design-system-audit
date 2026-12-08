@@ -6,7 +6,7 @@ allowed-tools: Read
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.2'
+  version: '0.1.3'
   bundle: design-system-audit
 ---
 
