@@ -162,7 +162,7 @@ Your agent that runs the audit can read [`AGENTS.md`](AGENTS.md): install, run, 
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="docs/report-overview.png">
-     <img src="docs/report-overview-light.png" alt="The top of the report page from a real run on the acme demo app: &quot;Numbers checked&quot;, 7 to fix and 4 to watch, start with pull request 1, the status of each area, and the five pull requests in order">
+     <img src="docs/report-overview-light.png" alt="The top of the report page from a real run on the acme demo app: &quot;Numbers checked&quot;, 7 to fix and 4 to watch, start with pull request 1, Agent setup, and a Status table of six pull requests in order, each with its findings and its tasks">
    </picture>
 
 4. **Approve the colour plan.** Before any colour edit, each raw colour gets a role and keeps its exact value unless
@@ -174,7 +174,7 @@ Your agent that runs the audit can read [`AGENTS.md`](AGENTS.md): install, run, 
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="docs/tasks-stack.png">
-     <img src="docs/tasks-stack-light.png" alt="The fix plan in tasks.md of one run on the acme demo app: a bar of 1,070 findings split into five pull requests, in order. Components 121 (dead components, props never passed, missing hover, focus and disabled styles), Tokens 279, Role tokens 521, Sizes 144, Lint rules 5. Pull request 1 is highlighted as the one to start with">
+     <img src="docs/tasks-stack-light.png" alt="The fix plan in tasks.md of one run on the acme demo app: a bar of 1,065 findings split into six pull requests, in order. Pull request 1, Agent setup, is highlighted as the one to start with: 5 checks failed, with its steps (write DESIGN.md, link it in AGENTS.md, fix a dead path). Then Components 121, Tokens 279, Role tokens 521, Sizes 144, and Lint rules last: 8 guards to set, one per task, each on once its count is 0">
    </picture>
 
 6. **Run it again, or hold the gains in CI.** The next report shows what was fixed, what is new and what is left.
