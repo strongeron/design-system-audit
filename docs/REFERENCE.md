@@ -1,7 +1,7 @@
 # Design System Audit reference
 
 The README is the short version, while this page holds the commands, flags, MCP tools, exit codes and opt-ins, an example
-run, and how the plugin compares with other tools. It corresponds with 0.1.0.
+run, and how the plugin compares with other tools. It corresponds with 0.1.1.
 
 ## What you get
 
@@ -64,7 +64,7 @@ Status: Components: open 121 (0 to do, 121 to check, 0 kept), was 121
         · Sizes: open 144 (0 to do, 144 to check, 0 kept), was 144
         · Lint rules: ESLint (no design rules); design-lint: not for this stack (the run found no installed tailwindcss)
         · Agent setup: core 1 of 7 · recommended 2 of 3 pass (5 items failed). …
-Next: Components (branch ui-audit/components) — 0 to do, 121 to check; pull request 1 of 5 in tasks.md
+Next: Agent setup (branch ui-audit/agent-setup) — 5 to do, 0 to check; pull request 1 of 6 in tasks.md
 ```
 
 "To do" counts findings a parser or the type checker proved; "to check" counts pattern matches you read in their file
@@ -72,7 +72,7 @@ first. On an untrusted run, every finding is "to check". That is the cost of run
 `ds-audit trust .`, the audit can prove more of them. The Trust line names the weakest kind of finding in this run, so you
 know what to read first.
 
-`tasks.md` then lists five pull requests in order (Components, Tokens, Role tokens, Sizes, Lint rules). Each task holds
+`tasks.md` then lists the pull requests in order (Agent setup when an item fails, then Components, Tokens, Role tokens, Sizes, Lint rules). Each task holds
 its rules and its findings, each with a file, a line and a handle to keep it:
 
 ```
@@ -206,5 +206,5 @@ The plugin puts nothing on your PATH: Claude runs `ds-audit` by its full path in
 is installed system-wide. In your own terminal:
 
 ```bash
-~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.0/scripts/ds-audit doctor .
+~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit doctor .
 ```

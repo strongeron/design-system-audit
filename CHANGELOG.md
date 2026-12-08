@@ -1,5 +1,18 @@
 # Changelog — design-system-audit
 
+## 0.1.1
+
+### Changed
+
+- **Report: the Status table says what to fix.** Each row is one pull request, in order, with its number, its findings
+  and its tasks with counts (for example "93 Add missing visual states · 18 Remove props never passed · 10 Remove dead
+  components"). One line under the table says how sure the run is ("check each in its file", or how many are proved).
+  It replaces the old "open 121 (0 to do, 121 to check, 0 kept)" cell and the separate Pull requests list.
+- **Agent setup is now pull request 1** (branch `ui-audit/agent-setup`), when an Agent setup item fails. Its lines in
+  AGENTS.md, CLAUDE.md or DESIGN.md steer your agent through every later pull request, so it goes first; it was a task in
+  the last pull request (Lint rules). The CLI `Next:` line, the report and the MCP tools follow the new order. Its items
+  count as proved: a file or a line is there or it is not.
+
 ## 0.1.0
 
 First public release.

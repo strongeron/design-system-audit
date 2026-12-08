@@ -6,7 +6,7 @@ allowed-tools: Read Bash(${CLAUDE_PLUGIN_ROOT}/scripts/ds-audit *)
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.0'
+  version: '0.1.1'
   bundle: design-system-audit
 ---
 
@@ -106,9 +106,10 @@ Use the plugin's MCP tools (`ds-audit`: `doctor`, `run_audit`, `check_run`, `lis
    `with_design_lint`. After `check` passes, the person may zip the run's `report/` folder and send it: it holds no absolute path,
    no logs and no secret pattern (`raw/logs/` holds tool logs with local paths; do not send them).
 8. When the person picks a task: work on a branch `ui-audit/<pull request id>`. Sizes over 150 places come in parts by
-   folder (`scale-1`, `scale-2`, …): each part is its own branch and review, in order. The Lint rules pull request is
-   last: it turns on each task's lint guard once that task's count is 0, and holds "Complete the agent setup" when an
-   Agent setup item fails. When design-lint is not the repo's own, the Lint guard lines name a rule of the linter the repo
+   folder (`scale-1`, `scale-2`, …): each part is its own branch and review, in order. When an Agent setup item
+   fails, "Complete the agent setup" is pull request 1 (branch `ui-audit/agent-setup`): its lines steer the agent through
+   the later pull requests. The Lint rules pull request is last: it turns on each task's lint guard once that task's
+   count is 0. When design-lint is not the repo's own, the Lint guard lines name a rule of the linter the repo
    already has; with no linter, an install is the person's choice, in its own pull request. To hold every count with
    no install, use **guard** (the count guard) (`baseline_write: true` writes `.design-audit-baseline.json` for the person to commit). If the run needed a longer `timeout`, pass the same `timeout` to `guard`.
    In CI, use this plugin's own `scripts/ds-audit`, never a `ds-audit` found on PATH, which may

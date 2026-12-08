@@ -1,6 +1,6 @@
 # Security and privacy: Design System Audit
 
-Design System Audit 0.1.0 reads your app's source and writes its results to `.ui-audit/` in that app.
+Design System Audit 0.1.1 reads your app's source and writes its results to `.ui-audit/` in that app.
 
 By default, it runs
 none of your project's code, installs nothing and makes no network call.
@@ -10,7 +10,7 @@ what it runs, what it reads and writes, and how you check each claim yourself. E
 package as installed:
 
 ```bash
-P=~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.0
+P=~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.1
 ```
 
 ## What the package holds

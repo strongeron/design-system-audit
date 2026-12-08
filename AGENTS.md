@@ -14,8 +14,8 @@ The person installs it. Start a new session after the install.
 - Claude Code: `/design-system-audit:audit`, or the MCP tools `doctor`, then `run_audit`.
 - Codex: `$design-system-audit:audit`. Codex has no MCP server; the skill runs the CLI by its path.
 - The CLI is not on a normal terminal PATH. Its path:
-  - Claude Code: `~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.0/scripts/ds-audit`
-  - Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.0/scripts/ds-audit`
+  - Claude Code: `~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit`
+  - Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.1/scripts/ds-audit`
 
 ## Results
 
