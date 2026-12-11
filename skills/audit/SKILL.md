@@ -6,7 +6,7 @@ allowed-tools: Read
 license: MIT
 metadata:
   author: strongeron
-  version: '0.1.3'
+  version: '0.1.4'
   bundle: design-system-audit
 ---
 
@@ -24,8 +24,8 @@ doctor ──► opt-ins (no ask when the request asks for an audit) ──► r
 ## Steps
 
 Use the plugin's MCP tools (`ds-audit`: `doctor`, `run_audit`, `check_run`, `list_runs`, `guard`, `plan`, `keep`, `read_fact`,
-`issues`). If they are not loaded, stop and tell the person: the ds-audit MCP tools are not loaded; open `/mcp`, enable `ds-audit`, then ask
-again. In a session use only the MCP tools: the `ds-audit` CLI forms below are for CI workflows. The words of the report and
+`issues`). If they are not loaded, stop and tell the person: the ds-audit MCP tools are not loaded; enable the `ds-audit` server (Claude Code:
+`/mcp`; Antigravity: Plugins, this plugin, MCP), then ask again. In a session use only the MCP tools: the `ds-audit` CLI forms below are for CI workflows. The words of the report and
 `tasks.md` are defined in `${CLAUDE_PLUGIN_ROOT}/docs/GLOSSARY.md`.
 
 1. **Setup, before any run.** Call **doctor** on the project root and show its table.

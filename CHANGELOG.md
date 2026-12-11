@@ -1,5 +1,21 @@
 # Changelog — design-system-audit
 
+## 0.1.4
+
+### Added
+
+- **Google Antigravity support.** The package ships `.antigravity-plugin/plugin.json` and `mcp_config.json`, so a
+  clone in `~/.gemini/config/plugins/design-system-audit` loads as a native Antigravity plugin: the `/audit` skill and
+  the `ds-audit` MCP server, which Antigravity starts with `${PLUGIN_ROOT}`. Tested on the Antigravity app 2.39
+  (macOS): an audit from one prompt gave the same counts as the CLI, and check passed. Claude Code and Codex use
+  their own manifests and do not change.
+  With Antigravity's `agy` CLI, `agy plugin install https://github.com/strongeron/design-system-audit` installs it too.
+
+### Changed
+
+- **When the MCP tools are not loaded, the skill names where to enable them** in Claude Code (`/mcp`) and in
+  Antigravity (Plugins, this plugin, MCP).
+
 ## 0.1.3
 
 ### Fixed

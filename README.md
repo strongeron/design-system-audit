@@ -9,7 +9,7 @@ guard: colours rose from 0 to 1
 guard: FAIL (1 task count rose; the run is .ui-audit/<run>/report)
 ```
 
-> **Version 0.1.3.**
+> **Version 0.1.4.**
 
 ## Questions Design System Audit answers
 
@@ -72,13 +72,30 @@ codex plugin add design-system-audit@design-system-audit
 
 In Codex, the skill runs the `ds-audit` CLI; there is no MCP (Model Context Protocol) server.
 
+**Google Antigravity** (tested on the Antigravity app 2.39, macOS): clone the repo into Antigravity's plugin folder,
+then quit and reopen Antigravity.
+
+```bash
+git clone https://github.com/strongeron/design-system-audit ~/.gemini/config/plugins/design-system-audit
+```
+
+If you use Antigravity's `agy` CLI, `agy plugin install https://github.com/strongeron/design-system-audit` does the same.
+
+Plugins → Design System Audit then lists the `/audit` skill and the `ds-audit` MCP server. Antigravity asks before each MCP tool
+runs the first time.
+
+To use it, start a conversation with your app's folder as the workspace. Type `/audit`, pick a suggested prompt on
+Plugins → Design System Audit, or ask "Run a design system audit of this repo". When Antigravity asks to run a `ds-audit` tool, allow
+it; "Yes, and always allow in this conversation" stops the repeat prompts. The reply names the report,
+`.ui-audit/<run>/report/index.html`, and the first pull request.
+
 Needs Node.js 22+, bash, python3 and git, on macOS or Linux (see Requirements).
 
 Start a new session after install. To check, ask for an audit in a copy of your app: the run ends with
 `check: PASS` and a `Next:` line that names the first pull request.
 
 The `ds-audit` CLI ships inside the plugin, at
-`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.3/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.3/scripts/ds-audit`).
+`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.4/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.4/scripts/ds-audit`).
 The commands below that start with `ds-audit` use that path; CI clones the repo instead (see Rollout).
 
 ### Updating or removing
@@ -103,7 +120,15 @@ codex plugin marketplace upgrade design-system-audit
 codex plugin add design-system-audit@design-system-audit
 ```
 
-Then, start a new session.
+**Antigravity:**
+
+```bash
+git -C ~/.gemini/config/plugins/design-system-audit pull
+```
+
+If you installed with `agy plugin install`, run that command again instead: it replaces the installed copy.
+
+Then, start a new session (in Antigravity, quit and reopen the app).
 
 To remove it, in **Claude Code**:
 
@@ -116,6 +141,8 @@ In **Codex**:
 ```bash
 codex plugin remove design-system-audit@design-system-audit
 ```
+
+In **Antigravity**, uninstall it on Plugins → Design System Audit, or delete `~/.gemini/config/plugins/design-system-audit`.
 
 The [CHANGELOG](CHANGELOG.md) lists what changed in each version and any step an update needs.
 
@@ -314,7 +341,7 @@ The dashed steps need a person: trust, approving the colour plan, and keeping a 
         - uses: actions/checkout@v4
         - uses: actions/setup-node@v4
           with: { node-version: 22 }
-        - run: git clone --depth 1 --branch v0.1.3 https://github.com/strongeron/design-system-audit .ds-audit
+        - run: git clone --depth 1 --branch v0.1.4 https://github.com/strongeron/design-system-audit .ds-audit
         - run: .ds-audit/scripts/ds-audit guard .
   ```
 
