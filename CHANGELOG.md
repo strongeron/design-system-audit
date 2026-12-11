@@ -1,5 +1,18 @@
 # Changelog — design-system-audit
 
+## 0.1.5
+
+### Fixed
+
+- **In Antigravity, the skill's link to the glossary works.** The skill named the glossary with a Claude Code
+  variable, `${CLAUDE_PLUGIN_ROOT}`, which Antigravity does not fill. It now says `docs/GLOSSARY.md` in the plugin
+  root, as the Codex skill does.
+
+### Changed
+
+- **The README gives the Antigravity command, `/audit`, and says when to use the command form**: an agent with many
+  skills installed can leave the audit skill out of its list and run a different audit.
+
 ## 0.1.4
 
 ### Added

@@ -9,7 +9,7 @@ guard: colours rose from 0 to 1
 guard: FAIL (1 task count rose; the run is .ui-audit/<run>/report)
 ```
 
-> **Version 0.1.4.**
+> **Version 0.1.5.**
 
 ## Questions Design System Audit answers
 
@@ -95,7 +95,7 @@ Start a new session after install. To check, ask for an audit in a copy of your 
 `check: PASS` and a `Next:` line that names the first pull request.
 
 The `ds-audit` CLI ships inside the plugin, at
-`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.4/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.4/scripts/ds-audit`).
+`~/.claude/plugins/cache/design-system-audit/design-system-audit/0.1.5/scripts/ds-audit` (Codex: `~/.codex/plugins/cache/design-system-audit/design-system-audit/0.1.5/scripts/ds-audit`).
 The commands below that start with `ds-audit` use that path; CI clones the repo instead (see Rollout).
 
 ### Updating or removing
@@ -180,9 +180,11 @@ Your agent that runs the audit can read [`AGENTS.md`](AGENTS.md): install, run, 
 
 1. **Install** (see Installation above), then open Claude Code or Codex in your app's folder. Use a copy or a fresh branch for
    the first run.
-2. **Ask for an audit:** `/design-system-audit:audit` (in Codex, `$design-system-audit:audit`), or in plain language: "_audit the design system of
-   this app_". It starts right away. It reads your code and writes its results to `.ui-audit/`. Nothing in your app
-   changes until you approve a plan.
+2. **Ask for an audit:** `/design-system-audit:audit` (in Codex, `$design-system-audit:audit`; in Antigravity, `/audit`), or in plain language:
+   "_audit the design system of this app_". It starts right away. It reads your code and writes its results to
+   `.ui-audit/`. Nothing in your app changes until you approve a plan. If you have many skills installed, an agent can
+   leave some out of its list and run a different audit: use the command form, and the reply names a `.ui-audit/`
+   report.
 3. **Read the report** at `.ui-audit/<run>/report/index.html`. The top says what to fix and where to start.
    "Numbers checked" means `check` counted every number again from its `file:line` evidence. (A row that reviewers
    often found wrong says so: read those findings in their file first.)
@@ -341,7 +343,7 @@ The dashed steps need a person: trust, approving the colour plan, and keeping a 
         - uses: actions/checkout@v4
         - uses: actions/setup-node@v4
           with: { node-version: 22 }
-        - run: git clone --depth 1 --branch v0.1.4 https://github.com/strongeron/design-system-audit .ds-audit
+        - run: git clone --depth 1 --branch v0.1.5 https://github.com/strongeron/design-system-audit .ds-audit
         - run: .ds-audit/scripts/ds-audit guard .
   ```
 
