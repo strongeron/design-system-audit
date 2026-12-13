@@ -1,5 +1,12 @@
 # Changelog — design-system-audit
 
+## 0.1.6
+
+### Fixed
+
+- **Every MCP tool states all four annotation hints.** `doctor`, `check_run`, `list_runs`, `read_fact` and `issues`
+  did not set `destructiveHint`; each now says `false`. What the tools do has not changed.
+
 ## 0.1.5
 
 ### Fixed

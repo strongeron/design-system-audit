@@ -104,7 +104,7 @@ const checkSummary = (r) => ({ ok: r.ok, fails: r.fails, notes: r.notes ?? [], u
 const RUN = { type: 'string', description: 'A run folder: <project>/.ui-audit/<id> or its report/. list_runs gives them.' }
 const PROJECT = { type: 'string', description: 'Absolute path to the project (the repo root).' }
 const PAGING = { cursor: { type: 'string', description: 'next_cursor from the previous page.' }, limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Records per page (default 50).' } }
-const RO = { readOnlyHint: true, idempotentHint: true, openWorldHint: false }
+const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 const obj = (properties, required = []) => ({ type: 'object', properties, required })
 
 // the issue groups; a kind outside them is an error that lists them, not an empty answer
